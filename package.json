@@ -1,0 +1,10 @@
+{
+  "name": "daily-money-tracker",
+  "version": "1.0.0",
+  "description": "Daily money tracker web app with JSON storage",
+  "main": "server-json.js",
+  "scripts": {
+    "start": "node server-json.js"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: money-tracker
+    env: node
+    buildCommand: echo "No build needed"
+    startCommand: node server-json.js
+    envVars:
+      - key: NODE_ENV
+        value: production

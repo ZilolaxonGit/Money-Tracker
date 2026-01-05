@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Money Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Daily Money Tracker</h1>
+      <div class="header-actions">
+        <button id="set-budget-btn" class="btn btn-primary">Set Budget</button>
+        <button id="manage-categories-btn" class="btn btn-secondary">Categories</button>
+        <button id="add-expense-btn" class="btn btn-success">Add Expense</button>
+      </div>
+    </header>
+
+    <div class="month-navigation">
+      <button id="prev-month" class="btn btn-icon">&larr;</button>
+      <h2 id="current-month"></h2>
+      <button id="next-month" class="btn btn-icon">&rarr;</button>
+    </div>
+
+    <div class="summary">
+      <div class="summary-item">
+        <div class="summary-label">Monthly Budget</div>
+        <div id="monthly-budget" class="summary-value">0 soʻm</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-label">Total Spent</div>
+        <div id="total-spent" class="summary-value">0 soʻm</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-label">Remaining</div>
+        <div id="remaining-budget" class="summary-value">0 soʻm</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="calendar">Calendar</button>
+      <button class="tab-btn" data-tab="reports">Reports</button>
+    </div>
+
+    <div class="tab-content active" id="calendar-tab">
+      <div id="calendar-container"></div>
+    </div>
+
+    <div class="tab-content" id="reports-tab">
+      <div id="reports-container"></div>
+    </div>
+  </div>
+
+  <!-- Budget Modal -->
+  <div id="budget-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Set Monthly Budget</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="budget-form">
+        <div class="form-group">
+          <label for="budget-amount">Monthly Budget (soʻm)</label>
+          <input type="text" id="budget-amount" required placeholder="0">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Budget</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Categories Modal -->
+  <div id="categories-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Manage Categories</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="category-form">
+        <div class="form-group">
+          <label for="category-name">Category Name</label>
+          <input type="text" id="category-name" required>
+        </div>
+        <div class="form-group">
+          <label for="category-color">Color</label>
+          <input type="color" id="category-color" value="#4CAF50">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Add Category</button>
+        </div>
+      </form>
+      <div id="categories-list" class="categories-list"></div>
+    </div>
+  </div>
+
+  <!-- Expense Modal -->
+  <div id="expense-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="expense-modal-title">Add Expense</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="expense-form">
+        <div class="form-group">
+          <label for="expense-amount">Amount (soʻm)</label>
+          <input type="text" id="expense-amount" required placeholder="0">
+        </div>
+        <div class="form-group">
+          <label for="expense-category">Category</label>
+          <select id="expense-category" required></select>
+        </div>
+        <div class="form-group">
+          <label for="expense-note">Note (optional)</label>
+          <input type="text" id="expense-note">
+        </div>
+        <div class="form-group">
+          <label for="expense-date">Date</label>
+          <input type="date" id="expense-date" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Expense</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Day Expenses Modal -->
+  <div id="day-expenses-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="day-expenses-date"></h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div id="day-expenses-list"></div>
+      <div class="form-actions">
+        <button id="add-day-expense-btn" class="btn btn-success">Add Expense</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/calculations.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
